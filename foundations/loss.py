@@ -9,7 +9,9 @@ class Solution:
         # y_pred: predicted probabilities
         # Hint: add a small epsilon (1e-7) to y_pred to avoid log(0)
         # return round(your_answer, 4)
-        z=(np.sum(y_true*np.log(y_pred)+(1-y_true)*(np.log(1-y_pred))))/(-y_true.size)
+        epsilon=1e-7
+        y_pred=np.clip(y_pred,epsilon,1-epsilon)
+        z=-np.mean(y_true*np.log(y_pred)+(1-y_true)*np.log(1-y_pred))
         return np.round(z,4)
 
     def categorical_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
@@ -17,5 +19,7 @@ class Solution:
         # y_pred: predicted probabilities (shape: n_samples x n_classes)
         # Hint: add a small epsilon (1e-7) to y_pred to avoid log(0)
         # return round(your_answer, 4)
-        z=(np.sum(np.sum(y_true*np.log(y_pred+1e-7))))/(-len(y_true))
+        epsilon=1e-7
+        y_pred=np.clip(y_pred,epsilon,1-epsilon)
+        z=-np.sum(y_true*np.log(y_pred))/len(y_true)
         return np.round(z,4)
